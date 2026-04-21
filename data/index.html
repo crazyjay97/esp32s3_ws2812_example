@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Matrix</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="ambient"></div>
+
+<header class="topbar glass">
+  <div class="brand">
+    <span class="dot"></span>
+    <span class="title">Matrix</span>
+    <span class="mode-chip" id="mode-chip">Scene</span>
+  </div>
+  <div class="brightness">
+    <svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/></g></svg>
+    <input type="range" id="brightness" min="1" max="255" value="48">
+    <span id="brightness-val">48</span>
+  </div>
+</header>
+
+<main>
+  <section id="sec-effects" class="panel active">
+    <h2>场景</h2>
+    <div class="scene-grid">
+      <button class="card scene" data-scene="auto"><span class="card-title">自动轮播</span><span class="card-sub">四种炫酷效果循环</span></button>
+      <button class="card scene" data-scene="rainbow"><span class="card-title">彩虹场</span><span class="card-sub">流动色带</span></button>
+      <button class="card scene" data-scene="comet"><span class="card-title">彗星</span><span class="card-sub">双光点拖尾</span></button>
+      <button class="card scene" data-scene="ripple"><span class="card-title">涟漪</span><span class="card-sub">水面波纹</span></button>
+      <button class="card scene" data-scene="confetti"><span class="card-title">彩屑</span><span class="card-sub">随机闪烁</span></button>
+    </div>
+  </section>
+
+  <section id="sec-text" class="panel">
+    <h2>文字轮播</h2>
+    <label class="field">
+      <span>内容</span>
+      <input type="text" id="text-input" maxlength="100" placeholder="Hello 2026 你好">
+    </label>
+    <div class="row2">
+      <label class="field">
+        <span>文字颜色</span>
+        <input type="color" id="text-color" value="#ff66aa">
+      </label>
+      <label class="field">
+        <span>背景</span>
+        <input type="color" id="text-bg" value="#000000">
+      </label>
+    </div>
+    <label class="field">
+      <span>速度 <em id="text-speed-val">4</em></span>
+      <input type="range" id="text-speed" min="1" max="10" value="4">
+    </label>
+    <button class="primary" id="text-apply">应用</button>
+  </section>
+
+  <section id="sec-emoji" class="panel">
+    <h2>Emoji 特效</h2>
+    <p class="hint" id="emoji-hint">正在加载…</p>
+    <div class="emoji-grid" id="emoji-grid"></div>
+    <label class="field">
+      <span>速度 <em id="emoji-speed-val">5</em></span>
+      <input type="range" id="emoji-speed" min="1" max="10" value="5">
+    </label>
+  </section>
+
+  <section id="sec-paint" class="panel">
+    <h2>像素画</h2>
+    <div class="paint-grid" id="paint-grid"></div>
+    <div class="paint-tools">
+      <label class="field compact">
+        <span>画笔</span>
+        <input type="color" id="paint-color" value="#ff6600">
+      </label>
+      <div class="preset-colors" id="preset-colors"></div>
+      <button class="ghost" id="paint-clear">清空</button>
+      <button class="ghost" id="paint-fill">填满</button>
+    </div>
+    <div class="style-row" id="paint-styles">
+      <button data-style="solid" class="active">常亮</button>
+      <button data-style="breathing">呼吸</button>
+      <button data-style="rainbow">彩虹</button>
+      <button data-style="twinkle">闪烁</button>
+    </div>
+    <label class="field">
+      <span>动画速度 <em id="paint-speed-val">4</em></span>
+      <input type="range" id="paint-speed" min="1" max="10" value="4">
+    </label>
+    <button class="primary" id="paint-apply">应用到灯屏</button>
+  </section>
+</main>
+
+<nav class="tabs glass">
+  <button data-tab="effects" class="active">
+    <svg viewBox="0 0 24 24" class="ic"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg>
+    <span>场景</span>
+  </button>
+  <button data-tab="text">
+    <svg viewBox="0 0 24 24" class="ic"><path d="M4 6h16M7 12h10M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>文字</span>
+  </button>
+  <button data-tab="emoji">
+    <svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8 14c1.2 1.6 2.6 2.4 4 2.4S14.8 15.6 16 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    <span>表情</span>
+  </button>
+  <button data-tab="paint">
+    <svg viewBox="0 0 24 24" class="ic"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z" fill="currentColor"/></svg>
+    <span>绘画</span>
+  </button>
+</nav>
+
+<script src="/app.js"></script>
+</body>
+</html>
