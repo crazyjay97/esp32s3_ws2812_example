@@ -7,7 +7,7 @@ constexpr uint8_t kMatrixHeight = 16;
 constexpr uint16_t kNumLeds = kMatrixWidth * kMatrixHeight;
 constexpr bool kSerpentineLayout = true;
 constexpr uint8_t kDataPin = 40;
-constexpr bool kFlipX = true;
+constexpr bool kFlipX = false;
 constexpr bool kFlipY = true;
 
 inline uint16_t xy_to_index(uint8_t x, uint8_t y) {
